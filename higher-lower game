@@ -1,0 +1,57 @@
+import random
+from art import logo, vs
+from game_data import data
+
+def big_logo():
+    print(logo)
+
+def versus():
+    print(vs)
+
+def pull_data(account):
+    name = account["name"]
+    description = account["description"]
+    country = account["country"]
+    return f"{name}, a {description}, from {country}"
+
+def random_pull():
+    return random.choice(data)
+
+def random_pull_data():
+    account = random_pull()
+    pulling = pull_data(account)
+    print(pulling)
+    return account
+
+
+score = 0
+big_logo()
+side_a = random_pull_data()
+
+while True:
+    versus()
+    side_b = random_pull_data()
+    while side_a == side_b:
+        side_b = random_pull_data()
+    question = input("\nwhose insta followers are more? a or b\n").lower().strip()
+    if question == "a":
+        insta_a = side_a["follower_count"]
+        insta_b = side_b["follower_count"]
+        if insta_a > insta_b:
+            print("you are correct")
+            score += 1
+            print(f"score is {score}")
+        else:
+            print("incorrect, game over")
+            exit()
+    elif question == "b":
+        insta_a = side_a["follower_count"]
+        insta_b = side_b["follower_count"]
+        if insta_a < insta_b:
+            print("you are correct")
+            score += 1
+
+            print(f"score is {score}")
+        else:
+            print("incorrect, game over")
+            exit()
